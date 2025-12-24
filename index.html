@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abyssal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      color: #111;
+      background: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      z-index: 100;
+    }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+    }
+    .logo { font-weight: 700; font-size: 20px; letter-spacing: 0.5px; }
+    .nav a {
+      margin-left: 28px;
+      text-decoration: none;
+      color: #111;
+      font-size: 14px;
+      position: relative;
+    }
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -6px;
+      width: 0%; height: 1px;
+      background: #111;
+      transition: width .3s ease;
+    }
+    .nav a:hover::after { width: 100%; }
+
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 180px 24px 140px;
+    }
+    .hero h1 {
+      font-size: 72px;
+      letter-spacing: -2px;
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1.2s ease forwards;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #444;
+      max-width: 620px;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1.2s ease forwards;
+      animation-delay: .3s;
+    }
+
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 140px 24px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    h2 {
+      font-size: 36px;
+      margin-bottom: 32px;
+      letter-spacing: -1px;
+    }
+    .fade-section {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 1s cubic-bezier(.2,.8,.2,1);
+    }
+    .fade-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+    }
+    .card {
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 16px;
+      padding: 32px;
+      transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    }
+    footer {
+      border-top: 1px solid rgba(0,0,0,0.06);
+      padding: 60px 24px;
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">Abyssal</div>
+      <nav>
+        <a href="#about">关于</a>
+        <a href="#services">业务</a>
+        <a href="#contact">合作</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Abyssal</h1>
+      <p>
+        我们是一家专注于高质量影像内容与视觉叙事的创意团队，
+        用克制、精准且富有力量的方式，探索影像的更深层表达。
+      </p>
+    </div>
+
+    <section id="about" class="fade-section">
+      <h2>关于 Abyssal</h2>
+      <p>
+        Abyssal 由一群导演、摄影师、剪辑师与视觉设计师组成，
+        长期专注于品牌影像、纪录片与影像实验项目。
+        我们相信真正有价值的影像，来自对世界的理解，而非技巧的堆砌。
+      </p>
+    </section>
+
+    <section id="services" class="fade-section">
+      <h2>业务方向</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>品牌影像</h3>
+          <p>高端品牌影片、产品影像、TVC 与整体影像策略。</p>
+        </div>
+        <div class="card">
+          <h3>纪录片 / 内容创作</h3>
+          <p>人物纪录、专题内容、新媒体影像栏目。</p>
+        </div>
+        <div class="card">
+          <h3>影像实验</h3>
+          <p>跨媒介影像表达、视觉实验与新形式探索。</p>
+        </div>
+        <div class="card">
+          <h3>后期与视觉系统</h3>
+          <p>剪辑、调色、动态视觉与整体影像风格构建。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="fade-section">
+      <h2>商务合作</h2>
+      <p>
+        项目合作与商务咨询<br />
+        contact@abyssal.studio
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Abyssal Studio
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('.fade-section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
